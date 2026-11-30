@@ -26,7 +26,7 @@
 ### Live Links
 - **GitHub Repository:** `https://github.com/ngominhtam1998/aegis-hsk`
 - **Live Interactive Web App (GitHub Pages):** `https://ngominhtam1998.github.io/aegis-hsk/`
-- **Demo Video (90s 1080p Broadcast MP4):** https://github.com/ngominhtam1998/aegis-hsk/releases/download/v1.0.0/aegis_hsk_demo_90s.mp4 (also mirrored on GitHub Release `v1.0.0`; reproducible via `python scripts/build_demo_video.py`)
+- **Demo Video (90s 1080p Broadcast MP4):** https://qu.ax/Sw0aE (direct 90s 1080p MP4; mirror: https://github.com/ngominhtam1998/aegis-hsk/releases/download/v1.0.0/aegis_hsk_demo_90s.mp4) (also mirrored on GitHub Release `v1.0.0`; reproducible via `python scripts/build_demo_video.py`)
 
 ---
 
