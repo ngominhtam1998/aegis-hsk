@@ -73,10 +73,19 @@ flowchart LR
 - **WHSK (18 dec)**: `0xB210D2120d57b758EE163cFfb43e73728c471Cf1`
 - **USDT (6 dec)**: `0xF1B50eD67A9e2CC94Ad3c477779E2d4cBfFf9029`
 
-### HashKey Chain Testnet (`Chain ID 133`)
+### HashKey Chain Testnet (`Chain ID 133`) — **DEPLOYED LIVE ON-CHAIN (`2026-11-30`)**
 - **RPC**: `https://testnet.hsk.xyz` · **Explorer**: `https://testnet-explorer.hskchain.net`
-- **Official Faucet**: `https://faucet.hashkeychain.net/` *(reCAPTCHA v2 protected)*
-- **Deployer Address**: `0xC5c12d8411C0E1a7612340F0CBb76036Bfd02C4F`
+- **Live Web App**: https://ngominhtam1998.github.io/aegis-hsk/
+- **Deployer Address**: [`0xC5c12d8411C0E1a7612340F0CBb76036Bfd02C4F`](https://testnet-explorer.hskchain.net/address/0xC5c12d8411C0E1a7612340F0CBb76036Bfd02C4F)
+- **`AegisTradingVault`**: [`0x6B8E39bB9deDe49F1D7dB3fC9ed51602abaA6691`](https://testnet-explorer.hskchain.net/address/0x6B8E39bB9deDe49F1D7dB3fC9ed51602abaA6691) ([Deploy TX](https://testnet-explorer.hskchain.net/tx/0xa74fd5072aec64ec0ffd31b4c3d3f268df3bd97a8d90774c89948b0187cc1cd9))
+- **`MockHskSwapRouter` (`0x414bf389`)**: [`0x4cb15E52aE499eB7d95aCE51B131bd56dB1E177c`](https://testnet-explorer.hskchain.net/address/0x4cb15E52aE499eB7d95aCE51B131bd56dB1E177c) ([Deploy TX](https://testnet-explorer.hskchain.net/tx/0x82b9b5032d19bae88eaac1771eccfb04ba7e11ca744b4fe937e0b485812439e1))
+- **`MockUSDT`**: [`0x9C825F73410E3eeB8a08CA39fA10EB6125188c0e`](https://testnet-explorer.hskchain.net/address/0x9C825F73410E3eeB8a08CA39fA10EB6125188c0e) · **`MockWHSK`**: [`0xa432C8dDf9FA971D09aB3D409fcf284f741967fB`](https://testnet-explorer.hskchain.net/address/0xa432C8dDf9FA971D09aB3D409fcf284f741967fB)
+- **Live On-Chain Proof Transactions (20/20 Confirmed):**
+  - Vault `deposit(5,000 mUSDT)`: [`0x94aec9...0f78e8`](https://testnet-explorer.hskchain.net/tx/0x94aec98224318f419613e44ad69e178843296c98498b17a4d846f88a080f78e8)
+  - AI Agent `executeGuardedSwap` (`4,987.5 WHSK` received): [`0x30f932...525686`](https://testnet-explorer.hskchain.net/tx/0x30f932a86e930ead90c3a38f801187717a0f3ad45b6365944824286a2a525686)
+  - Drawdown Circuit Breaker Latched (`checkCircuitBreaker`): [`0x1ef3d9...14473e5`](https://testnet-explorer.hskchain.net/tx/0x1ef3d966e7e7dd7f9efc3383213ce74c73275fc7df819877a645f9bd014473e5)
+  - Owner Sovereignty `withdraw(100 mUSDT)` While Tripped: [`0xcd85bb...c97f383`](https://testnet-explorer.hskchain.net/tx/0xcd85bb4fb1987c612afc35625cb1cec2399febc633aab6cd8277751b2c97f383)
+  - Owner `resetCircuitBreaker`: [`0xc838e0...4598e8e`](https://testnet-explorer.hskchain.net/tx/0xc838e0265d1be6177279c26e24ca799e977177fe78710a6ebd95242214598e8e)
 
 ---
 

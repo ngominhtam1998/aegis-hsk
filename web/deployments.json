@@ -19,7 +19,9 @@
       "faucetUrl": "https://faucet.hashkeychain.net/",
       "faucetNote": "Protected by Google reCAPTCHA v2; fund deployerAddress via browser then run scripts/deploy_testnet.ps1",
       "deployerAddress": "0xC5c12d8411C0E1a7612340F0CBb76036Bfd02C4F",
-      "status": "READY_FOR_BROADCAST_PENDING_FAUCET",
+      "status": "DEPLOYED_LIVE_ON_CHAIN",
+      "deployedAt": "2026-11-30T03:26:12Z",
+      "gasUsed": 7580341,
       "predictedAddresses": {
         "MockUSDT": "0x9C825F73410E3eeB8a08CA39fA10EB6125188c0e",
         "MockWHSK": "0xa432C8dDf9FA971D09aB3D409fcf284f741967fB",
@@ -27,12 +29,48 @@
         "AegisTradingVault": "0x6B8E39bB9deDe49F1D7dB3fC9ed51602abaA6691"
       },
       "contracts": {
-        "MockUSDT": null,
-        "MockWHSK": null,
-        "MockHskSwapRouter": null,
-        "AegisTradingVault": null
+        "MockUSDT": "0x9C825F73410E3eeB8a08CA39fA10EB6125188c0e",
+        "MockWHSK": "0xa432C8dDf9FA971D09aB3D409fcf284f741967fB",
+        "MockHskSwapRouter": "0x4cb15E52aE499eB7d95aCE51B131bd56dB1E177c",
+        "AegisTradingVault": "0x6B8E39bB9deDe49F1D7dB3fC9ed51602abaA6691"
       },
-      "proofTransactions": []
+      "proofTransactions": [
+        {
+          "label": "Deploy AegisTradingVault",
+          "txHash": "0xa74fd5072aec64ec0ffd31b4c3d3f268df3bd97a8d90774c89948b0187cc1cd9",
+          "explorer": "https://testnet-explorer.hskchain.net/tx/0xa74fd5072aec64ec0ffd31b4c3d3f268df3bd97a8d90774c89948b0187cc1cd9"
+        },
+        {
+          "label": "Deploy MockHskSwapRouter (0x414bf389)",
+          "txHash": "0x82b9b5032d19bae88eaac1771eccfb04ba7e11ca744b4fe937e0b485812439e1",
+          "explorer": "https://testnet-explorer.hskchain.net/tx/0x82b9b5032d19bae88eaac1771eccfb04ba7e11ca744b4fe937e0b485812439e1"
+        },
+        {
+          "label": "Deposit 5,000 mUSDT into Vault",
+          "txHash": "0x94aec98224318f419613e44ad69e178843296c98498b17a4d846f88a080f78e8",
+          "explorer": "https://testnet-explorer.hskchain.net/tx/0x94aec98224318f419613e44ad69e178843296c98498b17a4d846f88a080f78e8"
+        },
+        {
+          "label": "AI Agent executeGuardedSwap (4,987.5 WHSK received)",
+          "txHash": "0x30f932a86e930ead90c3a38f801187717a0f3ad45b6365944824286a2a525686",
+          "explorer": "https://testnet-explorer.hskchain.net/tx/0x30f932a86e930ead90c3a38f801187717a0f3ad45b6365944824286a2a525686"
+        },
+        {
+          "label": "Drawdown Circuit Breaker Tripped (checkCircuitBreaker)",
+          "txHash": "0x1ef3d966e7e7dd7f9efc3383213ce74c73275fc7df819877a645f9bd014473e5",
+          "explorer": "https://testnet-explorer.hskchain.net/tx/0x1ef3d966e7e7dd7f9efc3383213ce74c73275fc7df819877a645f9bd014473e5"
+        },
+        {
+          "label": "Owner Sovereignty Withdrawal While Tripped (100 mUSDT)",
+          "txHash": "0xcd85bb4fb1987c612afc35625cb1cec2399febc633aab6cd8277751b2c97f383",
+          "explorer": "https://testnet-explorer.hskchain.net/tx/0xcd85bb4fb1987c612afc35625cb1cec2399febc633aab6cd8277751b2c97f383"
+        },
+        {
+          "label": "Owner resetCircuitBreaker",
+          "txHash": "0xc838e0265d1be6177279c26e24ca799e977177fe78710a6ebd95242214598e8e",
+          "explorer": "https://testnet-explorer.hskchain.net/tx/0xc838e0265d1be6177279c26e24ca799e977177fe78710a6ebd95242214598e8e"
+        }
+      ]
     },
     "mainnet177": {
       "name": "HashKey Chain Mainnet",
