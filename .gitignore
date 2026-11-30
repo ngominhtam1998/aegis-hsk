@@ -12,3 +12,8 @@ contracts/broadcast/
 *.key
 *_key.txt
 .private/
+
+# Demo video build & binary artifacts (reproducible via python scripts/build_demo_video.py)
+demo/*.mp4
+demo/build/
+demo/qa/
