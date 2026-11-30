@@ -1,0 +1,88 @@
+{
+  "mode": "DRY_RUN",
+  "generatedAt": "2026-11-30T02:54:56.000Z",
+  "networks": {
+    "testnet133": {
+      "chainId": 133,
+      "blockNumber": 36410320,
+      "gasPriceGwei": 1.001,
+      "vaultSnapshot": null,
+      "vaultPolicy": null
+    },
+    "mainnet177Pool": {
+      "chainId": 177,
+      "blockNumber": 30830081,
+      "pool": "0xEB33d6666dd2359cB1BF6Ea6D72286Cc1b4a778A",
+      "sqrtPriceX96": "25055738251564958613595",
+      "hskUsdOnChain": 0.100013
+    }
+  },
+  "marketFeed": {
+    "source": "gate.io:HSK_USDT:15m",
+    "pair": "HSK/USDT",
+    "candleCount": 60,
+    "latestCloseUsd": 0.08029,
+    "cexVsMainnetDexSpreadPct": 24.56
+  },
+  "policyParsed": {
+    "prompt": "cap trades at 200 USDT, max daily volume 1200 USDT, max 3% drawdown, 50 bps slippage, 6h dead-man switch, 90s cooldown",
+    "matchedFields": [
+      "maxTradeNotional",
+      "maxDailyVolume",
+      "maxDrawdownBps",
+      "maxSlippageBps",
+      "heartbeatTTL",
+      "minTradeInterval"
+    ],
+    "human": {
+      "maxTradeNotionalUsd": 200,
+      "maxDailyVolumeUsd": 1200,
+      "maxDrawdownPct": 3,
+      "maxSlippagePct": 0.5,
+      "heartbeatHours": 6,
+      "cooldownSeconds": 90
+    },
+    "onChainPolicy": {
+      "maxTradeNotional": "200000000",
+      "maxDailyVolume": "1200000000",
+      "maxDrawdownBps": 300,
+      "maxSlippageBps": 50,
+      "heartbeatTTL": 21600,
+      "minTradeInterval": 90
+    },
+    "calldata": "0x63b348a6000000000000000000000000000000000000000000000000000000000bebc2000000000000000000000000000000000000000000000000000000000047868c00000000000000000000000000000000000000000000000000000000000000012c00000000000000000000000000000000000000000000000000000000000000320000000000000000000000000000000000000000000000000000000000005460000000000000000000000000000000000000000000000000000000000000005a"
+  },
+  "decision": {
+    "timestamp": 1796007296,
+    "spotPrice": 0.08029,
+    "indicators": {
+      "ema9": 0.080052,
+      "ema21": 0.080103,
+      "emaSpreadBps": -6.33,
+      "rsi14": 52.88,
+      "realizedVolAnnualPct": 77.62,
+      "volScalar": 0.58
+    },
+    "regime": "NEUTRAL_RANGE",
+    "rawAction": "HOLD",
+    "finalAction": "HOLD",
+    "confidence": 0.35,
+    "executeNotionalUsd": 0,
+    "estimatedSlippageBps": 25,
+    "rails": {
+      "pauseRail": true,
+      "circuitBreakerRail": true,
+      "deadManSwitchRail": true,
+      "drawdownRail": true,
+      "slippageRail": true,
+      "dailyVolumeRail": true,
+      "perTradeCapRail": true
+    },
+    "blockedReasons": [],
+    "rationale": [
+      "EMA spread (-6.3 bps) & RSI-14 (52.9) inside neutral no-trade band"
+    ],
+    "signalHash": "0xdccc12f675da8f99bee0a45118ce41d878d16e94d34e80b163929eb6cbd3f94d"
+  },
+  "swapCalldata": null
+}

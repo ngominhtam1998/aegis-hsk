@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisHSK — Non-Custodial Risk-Guarded AI Trading Vault on HashKey Chain</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="shield-mark">AE</div>
+      <div>
+        <div class="brand-title">AegisHSK</div>
+        <div class="brand-sub">Non-Custodial AI Trading Vault · HashKey Chain (133 / 177)</div>
+      </div>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="pill" id="testnetPill"><span class="dot" id="testnetDot"></span> Testnet 133: <span id="testnetBlock">syncing…</span></div>
+      <div class="pill" id="mainnetPill"><span class="dot"></span> Mainnet HSKSwap V3: <span id="mainnetPrice">syncing…</span></div>
+      <div class="pill" id="cexPill">HSK/USDT Spot: <span id="cexPrice">syncing…</span></div>
+      <button class="btn primary" id="connectWalletBtn">Connect MetaMask (HSK 133)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div>
+        <h1>Atomic EVM Risk Rails for Autonomous AI Trading Agents</h1>
+        <p>
+          Custody stays strictly in the owner's <code>AegisTradingVault</code>. Even if the AI signer hallucinates or gets prompt-injected,
+          every swap must pass <strong>7 atomic Solidity risk rails</strong> (per-trade cap, rolling 24h ring-buffer cap, high-water-mark drawdown breaker,
+          HSKSwap V3 TWAP slippage guard, router/token allowlist, dead-man switch, and instant owner kill-switch) or revert cleanly.
+        </p>
+      </div>
+      <div class="vault-bar">
+        <input class="input input-addr" id="vaultAddressInput" placeholder="Paste deployed AegisTradingVault 0x... (or use Live Sandbox)" />
+        <button class="btn" id="loadVaultBtn">Read On-Chain</button>
+        <button class="btn sm" id="resetSimBtn">Reset Sandbox</button>
+      </div>
+    </section>
+
+    <!-- Live Vault KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Vault NAV / High-Water Mark</div>
+        <div class="kpi-val" id="kpiNav">$10,000.00</div>
+        <div class="kpi-sub">HWM: <span id="kpiHwm">$10,000.00</span> · <span id="kpiInventory">7,500 USDT / 25,000 WHSK</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Live Drawdown vs Circuit Breaker</div>
+        <div class="kpi-val" id="kpiDrawdown">0.00%</div>
+        <div class="bar-track"><div class="bar-fill" id="drawdownBar" style="width: 0%"></div></div>
+        <div class="kpi-sub">Hard Breaker Limit: <span id="kpiMaxDd">5.00% (500 bps)</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Rolling 24h Volume Ring Buffer</div>
+        <div class="kpi-val" id="kpiVol24h">$0.00</div>
+        <div class="bar-track"><div class="bar-fill" id="volBar" style="width: 0%"></div></div>
+        <div class="kpi-sub">24h Cap: <span id="kpiMaxDaily">$1,500.00</span> · Per-Trade: <span id="kpiMaxTrade">$500.00</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Dead-Man Switch & Vault Status</div>
+        <div class="kpi-val" id="kpiStatus">ARMED</div>
+        <div class="kpi-sub">Heartbeat TTL: <span id="kpiHeartbeat">06:00:00 remaining</span> · Trades: <span id="kpiTrades">0</span></div>
+      </div>
+    </section>
+
+    <!-- 7 Atomic On-Chain Risk Rails Matrix -->
+    <section class="panel" style="margin-bottom: 18px;">
+      <div class="panel-head">
+        <div class="panel-title">7 Atomic On-Chain EVM Risk Rails (<code>AegisTradingVault.sol</code>)</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="badge ok" id="modeBadge">SANDBOX + LIVE HSK RPC</span>
+          <button class="btn sm" id="heartbeatBtn">Ping Heartbeat</button>
+          <button class="btn sm amber" id="togglePauseBtn">Emergency Pause</button>
+          <button class="btn sm primary" id="ownerWithdrawBtn">Owner Withdraw $500</button>
+        </div>
+      </div>
+      <div class="rails-grid" id="railsGrid"></div>
+    </section>
+
+    <section class="main-grid">
+      <!-- Left: Natural-Language Policy Editor + Adversarial Attack Simulator -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Natural-Language Risk Policy Compiler → Solidity Calldata</div>
+            <span class="panel-tag">selector 0x63b348a6</span>
+          </div>
+          <div class="preset-row">
+            <button class="btn sm preset-btn" data-prompt="cap trades at 200 USDT, max daily volume 1200 USDT, max 3% drawdown, 50 bps slippage, 6h dead-man switch, 90s cooldown">Conservative Treasury</button>
+            <button class="btn sm preset-btn" data-prompt="cap trades at 500 USDT, max daily volume 1500 USDT, max 5% drawdown, 100 bps slippage, 6h dead-man switch, 60s cooldown">Balanced Swing (Default)</button>
+            <button class="btn sm preset-btn" data-prompt="cap trades at 150 USDT, max daily volume 2400 USDT, max 2.5% drawdown, 35 bps slippage, 2h dead-man switch, 15s cooldown">High-Frequency Tight Rail</button>
+          </div>
+          <textarea class="policy-textarea" id="policyPromptInput">cap trades at 500 USDT, max daily volume 1500 USDT, max 5% drawdown, 100 bps slippage, 6h dead-man switch, 60s cooldown</textarea>
+          <div id="policyError" style="color:#fca5a5; font-family:var(--font-mono); font-size:11.5px; margin-bottom:8px; display:none;"></div>
+          <div class="kv-grid" id="parsedPolicyGrid"></div>
+          <div style="font-size:11px; color:var(--muted); font-family:var(--font-mono); margin-bottom:4px;">ABI-Encoded <code>setPolicy((uint256,uint256,uint16,uint16,uint32,uint32))</code> Calldata:</div>
+          <div class="calldata-box" id="policyCalldataBox">0x...</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn primary" id="applyPolicyBtn">Apply Policy to Vault</button>
+            <button class="btn" id="copyCalldataBtn">Copy Calldata</button>
+            <button class="btn" id="sendPolicyWalletBtn">Sign & Send via MetaMask</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Adversarial AI Failure & Circuit-Breaker Simulator</div>
+            <span class="panel-tag">Test EVM Reverts Live</span>
+          </div>
+          <p style="margin:0 0 8px; color:var(--muted); font-size:12.5px;">
+            Simulate a hallucinating, prompt-injected, or sandwiched AI agent. Watch the vault atomically reject every violation while preserving 100% owner withdrawal custody.
+          </p>
+          <div class="attack-grid">
+            <button class="btn danger" id="atkOversizeBtn">1. Rogue Oversize Swap ($2,500)</button>
+            <button class="btn danger" id="atkSandwichBtn">2. MEV Sandwich (3.20% Slippage)</button>
+            <button class="btn danger" id="atkCrashBtn">3. WHSK Flash Crash (-25% NAV)</button>
+            <button class="btn danger" id="atkDeadmanBtn">4. Expire Dead-Man Switch (+7h)</button>
+            <button class="btn danger" id="atkRugRouterBtn">5. Unallowlisted Rug Token/Router</button>
+            <button class="btn primary" id="recoverBreakerBtn">Owner Reset Breaker & Price</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Multi-Signal AI Engine + Verifiable Audit Log -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Multi-Signal Quantitative AI Engine (HSK/USDT 15m)</div>
+            <button class="btn sm primary" id="runSignalBtn">Run AI Signal & Guarded Swap</button>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-meta">
+              <span id="chartFeedSource">Feed: loading live HSK/USDT…</span>
+              <span id="chartSpreadInfo">CEX vs Mainnet V3: --</span>
+            </div>
+            <svg id="priceChart" viewBox="0 0 540 135" width="100%" height="135" style="display:block;"></svg>
+          </div>
+          <div class="kv-grid" id="signalKpis"></div>
+          <div style="font-size:11px; color:var(--muted); font-family:var(--font-mono); margin-bottom:4px;">Deterministic Reasoning Commitment (<code>signalHash = keccak256(trace)</code>):</div>
+          <div class="calldata-box" id="signalHashBox" style="max-height:54px;">--</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Guarded Trade & Security Revert Audit Trail</div>
+            <span class="panel-tag" id="auditCountTag">0 events</span>
+          </div>
+          <div class="log-feed" id="auditLogFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Deployment & Verification Proof Table -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">HashKey Chain Contract Registry & Verification Proofs (Testnet 133 & Mainnet 177)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="badge ok">Foundry: 30/30 PASS (4,000 Fuzz Runs)</span>
+          <span class="badge ok">AI Agent: 12/12 PASS</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Network</th>
+              <th>Component</th>
+              <th>Address / Artifact</th>
+              <th>Status</th>
+              <th>Explorer / Action</th>
+            </tr>
+          </thead>
+          <tbody id="deploymentsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>AegisHSK · DoraHacks HSK Chain Horizon Hackathon Seoul · Track 1: AI Agent Trading</div>
+      <div>
+        <a href="https://testnet-explorer.hskchain.net" target="_blank" rel="noopener">Testnet Explorer (133)</a> ·
+        <a href="https://hashkey.blockscout.com" target="_blank" rel="noopener">Mainnet Explorer (177)</a> ·
+        <a href="https://faucet.hashkeychain.net/" target="_blank" rel="noopener">HSK Testnet Faucet</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

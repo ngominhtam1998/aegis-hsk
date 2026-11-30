@@ -1,0 +1,53 @@
+{
+  "project": "AegisHSK",
+  "hackathon": "DoraHacks HSK Chain Horizon Hackathon · Seoul (Track 1: AI Agent Trading)",
+  "version": "1.0.0",
+  "verification": {
+    "foundryTests": "30/30 PASS (26 unit & adversarial + 4x1000 fuzz runs)",
+    "agentTests": "12/12 PASS (Keccak/ABI, NL policy parser, EMA/RSI/Vol signals, live HSK RPC)",
+    "liveForkSimulations": {
+      "testnet133": "PASS (gas: 7,580,341 / ~0.01516 HSK)",
+      "mainnet177": "PASS (wired to live HSKSwap V3 pool 0xEB33...778A)"
+    }
+  },
+  "networks": {
+    "testnet133": {
+      "name": "HashKey Chain Testnet",
+      "chainId": 133,
+      "rpcUrl": "https://testnet.hsk.xyz",
+      "explorerUrl": "https://testnet-explorer.hskchain.net",
+      "faucetUrl": "https://faucet.hashkeychain.net/",
+      "faucetNote": "Protected by Google reCAPTCHA v2; fund deployerAddress via browser then run scripts/deploy_testnet.ps1",
+      "deployerAddress": "0xC5c12d8411C0E1a7612340F0CBb76036Bfd02C4F",
+      "status": "READY_FOR_BROADCAST_PENDING_FAUCET",
+      "predictedAddresses": {
+        "MockUSDT": "0x9C825F73410E3eeB8a08CA39fA10EB6125188c0e",
+        "MockWHSK": "0xa432C8dDf9FA971D09aB3D409fcf284f741967fB",
+        "MockHskSwapRouter": "0x4cb15E52aE499eB7d95aCE51B131bd56dB1E177c",
+        "AegisTradingVault": "0x6B8E39bB9deDe49F1D7dB3fC9ed51602abaA6691"
+      },
+      "contracts": {
+        "MockUSDT": null,
+        "MockWHSK": null,
+        "MockHskSwapRouter": null,
+        "AegisTradingVault": null
+      },
+      "proofTransactions": []
+    },
+    "mainnet177": {
+      "name": "HashKey Chain Mainnet",
+      "chainId": 177,
+      "rpcUrl": "https://mainnet.hsk.xyz",
+      "explorerUrl": "https://hashkey.blockscout.com",
+      "status": "HSKSWAP_V3_VERIFIED_ONCHAIN",
+      "contracts": {
+        "WHSK": "0xB210D2120d57b758EE163cFfb43e73728c471Cf1",
+        "USDT": "0xF1B50eD67A9e2CC94Ad3c477779E2d4cBfFf9029",
+        "HSKSwapV3Factory": "0xD136e36610f35E0Cc3cAd40de858c151f2AA65D4",
+        "HSKSwapV3Router": "0x1f3858C46F8F6fE76260b8208995D228C5cddc64",
+        "HSKSwapV3RouterSelector": "0x414bf389",
+        "WHSK_USDT_Pool_500bps": "0xEB33d6666dd2359cB1BF6Ea6D72286Cc1b4a778A"
+      }
+    }
+  }
+}

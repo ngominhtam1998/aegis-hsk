@@ -1,0 +1,14 @@
+# Dependencies & build artifacts
+node_modules/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+*.log
+.DS_Store
+
+# Secrets & keys (NEVER commit)
+.env
+.env.*
+*.key
+*_key.txt
+.private/
